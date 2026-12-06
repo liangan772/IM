@@ -1,0 +1,32 @@
+[package]
+name = "im-gateway"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "im-gateway"
+path = "src/main.rs"
+
+[lib]
+name = "im_gateway"
+path = "src/lib.rs"
+
+[dependencies]
+im-shared.workspace = true
+im-core.workspace = true
+im-db.workspace = true
+im-cache.workspace = true
+
+anyhow.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+futures-util.workspace = true

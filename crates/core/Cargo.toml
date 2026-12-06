@@ -1,0 +1,21 @@
+[package]
+name = "im-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+bitflags.workspace = true
+
+[dev-dependencies]
+# 基准会顺带测预签名与 IP 判定，这两个在 `shared` 里。
+im-shared = { path = "../shared" }
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+
+[[bench]]
+name = "perf"
+harness = false

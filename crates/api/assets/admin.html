@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>IM 控制台 · 运营</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#view">跳到内容</a>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M4 7.5h16M4 12h10M4 16.5h13" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>IM 控制台</strong>
+        <em>运营与风控</em>
+      </span>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <button class="nav-item is-active" data-view="overview">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14M3 10h14M3 15.5h8"/></svg>
+        概览
+      </button>
+      <button class="nav-item" data-view="users">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="7" r="2.6"/><path d="M3 16c.6-2.5 2.6-4 5-4s4.4 1.5 5 4"/><path d="M14 9.5c1.7.3 2.8 1.6 3.2 3.3"/></svg>
+        用户
+      </button>
+      <button class="nav-item" data-view="channels">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h9.5a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H8l-3.5 2.5v-2.6a3 3 0 0 1-1-2.4v-3a3 3 0 0 1 0-2.5Z"/></svg>
+        频道
+      </button>
+      <button class="nav-item" data-view="posts">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5z"/><path d="M7.5 9h5M7.5 12h5"/></svg>
+        内容
+      </button>
+      <button class="nav-item" data-view="risk">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 16 5.8v4.4c0 3-2.4 5.4-6 6.6-3.6-1.2-6-3.6-6-6.6V5.8Z"/><path d="M7.6 10.2l1.7 1.7 3.2-3.4"/></svg>
+        风控
+      </button>
+      <button class="nav-item" data-view="audit">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.6V10l2.4 1.6"/></svg>
+        审计
+      </button>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="env">
+        <span class="dot dot-ok" id="envDot"></span>
+        <span id="envLabel">正在连接</span>
+      </div>
+      <p class="rail-note">消息上行 HTTP · 下行 WS<br>规则集热替换，无需重启</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-head">
+        <h1 id="pageTitle">运营概览</h1>
+        <p id="pageSub">过去 24 小时的平台活动</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-quiet" id="refreshBtn" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.8V5h-2.2"/></svg>
+          刷新
+        </button>
+        <div class="who" id="who" title="当前管理员">
+          <span class="who-avatar" id="whoAvatar" aria-hidden="true">·</span>
+          <span class="who-name" id="whoName">未登录</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner" id="demoBar" hidden>
+      <strong>演示数据</strong>
+      <span>当前没有连上后端，页面用示例数据渲染。启动 <code>im-api</code> 并配置 <code>IM_ADMIN_HANDLES</code> 后刷新即可看到真实数据。</span>
+    </div>
+
+    <main id="view" tabindex="-1"></main>
+
+    <footer class="foot">
+      <span>IM 控制台 · <span id="footVer">v0.1</span></span>
+      <span id="footClock"></span>
+    </footer>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-close="1"></div>
+  <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <header class="drawer-head">
+      <div>
+        <p class="drawer-kicker" id="drawerKicker"></p>
+        <h2 id="drawerTitle"></h2>
+      </div>
+      <button class="icon-btn" data-close="1" aria-label="关闭详情">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawerBody"></div>
+  </section>
+</div>
+
+<div class="modal" id="login" hidden>
+  <div class="modal-scrim"></div>
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <p class="login-kicker">运营入口</p>
+    <h2>登录控制台</h2>
+    <p class="login-lead">使用管理员账号登录。账号必须在服务端的 <code>IM_ADMIN_HANDLES</code> 白名单里。</p>
+
+    <label class="field">
+      <span>账号</span>
+      <input id="loginAccount" name="account" type="text" autocomplete="username" required placeholder="handle 或邮箱">
+    </label>
+    <label class="field">
+      <span>口令</span>
+      <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="至少 8 位">
+    </label>
+
+    <p class="form-error" id="loginError" hidden></p>
+
+    <div class="login-actions">
+      <button type="submit" class="btn btn-primary" id="loginBtn">登录</button>
+      <button type="button" class="btn btn-quiet" id="demoBtn">先看界面</button>
+    </div>
+    <p class="login-hint">登录态只存在本标签页的 sessionStorage，关闭即失效。</p>
+  </form>
+</div>
+
+<div class="modal" id="confirm" hidden>
+  <div class="modal-scrim" data-cancel="1"></div>
+  <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">确认操作</h2>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-quiet" data-cancel="1">取消</button>
+      <button class="btn btn-danger" id="confirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

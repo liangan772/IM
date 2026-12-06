@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/shared",
+    "crates/core",
+    "crates/cache",
+    "crates/db",
+    "crates/api",
+    "crates/gateway",
+    "crates/worker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "json",
+    "migrate",
+    "macros",
+] }
+redis = { version = "0.32", features = [
+    "tokio-comp",
+    "connection-manager",
+    "cluster-async",
+] }
+futures-util = "0.3"
+# 只用于「上传确认」时对对象存储发一次 HEAD / DELETE。选 reqwest 是因为
+# 它同时支持 http 与 https，而 MinIO 本地部署几乎都是明文 http。
+# 关掉默认特性，只留 rustls，避免把 openssl 拖进静态链接。
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+axum = { version = "0.8", features = ["ws", "macros"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "cors", "timeout", "limit"] }
+jsonwebtoken = "9"
+argon2 = "0.5"
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
+bitflags = "2"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+arc-swap = "1"
+serde_jcs = "0.2"
+
+im-shared = { path = "crates/shared" }
+im-core = { path = "crates/core" }
+im-cache = { path = "crates/cache" }
+im-db = { path = "crates/db" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

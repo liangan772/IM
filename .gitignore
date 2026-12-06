@@ -1,0 +1,20 @@
+# 构建产物
+/target
+
+# 本地密钥与配置。.env.example 是模板，必须提交；.env 是真实密钥，绝不提交。
+.env
+.env.local
+
+# sqlx 离线查询缓存（本项目用运行时绑定，不需要它；出现即说明有人开了 prepare 缓存）
+.sqlx
+
+*.log
+
+# 本地工具的记忆/会话目录，含本机绝对路径与工作记录，不进公开仓库
+.workbuddy/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store

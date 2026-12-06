@@ -1,0 +1,17 @@
+# 统一用 LF 入库。Windows 上 checkout 仍会自动转换，但仓库里只有一种换行符，
+# 避免「只改了一行却整个文件显示为已修改」。
+* text=auto eol=lf
+
+# 二进制资源不做换行转换
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+
+# 锁文件合并冲突没有意义：让 git 永远拿本地那份，冲突时人工重生成
+Cargo.lock merge=binary
+
+# 文档与 SQL 是给人读的，强制 LF
+*.md text eol=lf
+*.sql text eol=lf
+*.sh  text eol=lf
